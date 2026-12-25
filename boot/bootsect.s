@@ -28,6 +28,39 @@ boot_drive:
 main:
 	mov al, 'A'
 	call print_char
+
+self_relocation:
+	cli
+
+	; Boot sector origin
+	mov ax, 0x07C0
+	mov ds, ax
+	xor si, si
+
+	; Boot sector destination
+	mov ax, 0x9000
+	mov es, ax
+	xor di, di
+
+	mov cx, 256 ; Equal 512 bytes (boot sector size)
+	cld
+	rep movsw
+
+	jmp 0x9000:step_2
+
+step_2:
+	mov ax, cs
+	mov ds, ax
+	mov es, ax
+
+	mov ss, ax
+	mov sp, 0xFFFE
+
+	sti
+
+	mov al, '2'
+	call print_char
+
 	jmp halt_loop
 
 halt_loop:
