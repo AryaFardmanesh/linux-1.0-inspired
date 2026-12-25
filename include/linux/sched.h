@@ -82,7 +82,6 @@ extern unsigned long avenrun[];		/* Load averages */
 #include <linux/param.h>
 #include <linux/resource.h>
 #include <linux/vm86.h>
-#include <linux/math_emu.h>
 
 #define TASK_RUNNING		0
 #define TASK_INTERRUPTIBLE	1
@@ -104,6 +103,43 @@ extern void trap_init(void);
 asmlinkage void schedule(void);
 
 #endif /* __KERNEL__ */
+
+/* layout of the stack frame saved on a device-not-present / vm86 trap.
+   Originally from <linux/math_emu.h>; kept here because task_struct
+   still points to it. The FPU emulator itself is gone. */
+struct info {
+    long ___orig_eip;
+    long ___ret_from_system_call;
+    long ___ebx;
+    long ___ecx;
+    long ___edx;
+    long ___esi;
+    long ___edi;
+    long ___ebp;
+    long ___eax;
+    long ___ds;
+    long ___es;
+    long ___fs;
+    long ___gs;
+    long ___orig_eax;
+    long ___eip;
+    long ___cs;
+    long ___eflags;
+    long ___esp;
+    long ___ss;
+    long ___vm86_es;
+    long ___vm86_ds;
+    long ___vm86_fs;
+    long ___vm86_gs;
+};
+
+struct fpu_reg {
+    char sign;
+    char tag;
+    long exp;
+    unsigned sigl;
+    unsigned sigh;
+};
 
 struct i387_hard_struct {
 	long	cwd;
