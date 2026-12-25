@@ -16,19 +16,7 @@
 .c.o:
 	$(CC) $(CFLAGS) -c $<
 
-SUBDIRS	= block char net
-
-ifdef CONFIG_MATH_EMULATION
-SUBDIRS := $(SUBDIRS) FPU-emu
-endif
-
-ifdef CONFIG_SCSI
-SUBDIRS := $(SUBDIRS) scsi
-endif
-
-ifdef CONFIG_SOUND
-SUBDIRS := $(SUBDIRS) sound
-endif
+SUBDIRS	= block char
 
 all: driversubdirs
 

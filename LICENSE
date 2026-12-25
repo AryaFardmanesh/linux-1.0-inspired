@@ -1,3 +1,15 @@
+linux-1.0-inspired
+
+Original Linux 1.0 code:
+Copyright (C) Linus Torvalds and contributors
+
+New and rewritten code in this repository:
+Copyright (C) 2026 Arya Fardmanesh
+
+This project is distributed under the GNU General Public License, version 2.
+The original GPLv2 notice below is preserved unchanged.
+
+----------------------------------------
 
    NOTE! This copyright does *not* cover user programs that use kernel
  services by normal system calls - this is merely considered normal use
