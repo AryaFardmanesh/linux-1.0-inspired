@@ -61,6 +61,32 @@ step_2:
 	mov al, '2'
 	call print_char
 
+step_3:
+	mov ax, 0x9000
+	mov es, ax
+	mov bx, 0x0200
+
+	mov ah, 0x2
+	mov al, 0x2
+
+	xor ch, ch
+	mov cl, 0x2
+
+	xor dh, dh
+	mov dl, [boot_drive]
+
+	int 0x13
+	jc failed_read_setup
+
+	mov al, '3'
+	call print_char
+
+	jmp halt_loop
+
+failed_read_setup:
+	mov al, 'F'
+	call print_char
+
 	jmp halt_loop
 
 halt_loop:
